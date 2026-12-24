@@ -52,8 +52,8 @@
         <link rel="icon" href="../../favicon-735396af.svg">
         <link rel="shortcut icon" href="../../favicon-e797cf1c.png">
         <link rel="stylesheet" href="../../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../../css/general-2459343d.css">
-        <link rel="stylesheet" href="../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -73,10 +73,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-7ea106a5.js";
+            window.path_to_searchindex_js = "../../searchindex-896df392.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-fd1359ca.js"></script>
+        <script src="../../toc-743eb912.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -238,13 +238,13 @@ cd maplibre-native
 <p>Just add the <code>-G "Microsoft Visual Studio 17 2022"</code> (or the corresponding Visual Studio version you have) option from the configure command:</p>
 <pre><code class="language-cmd">cmake --preset windows-&lt;preset&gt; -G "Microsoft Windows 2022"
 </code></pre>
-<p>Once configure is done, open the file <code>build-windows-&lt;preset&gt;\Mapbox GL Native.sln</code>. Build the target <code>ALL_BUILD</code> to build all targets, or pick a specific target. Don’t forget to pick a build configuration (<code>Release</code>, <code>RelWithDebInfo</code>, <code>MinSizeRel</code> or <code>Debug</code>), otherwise the project will be built with default configuration (<code>Debug</code>).</p>
+<p>Once configure is done, open the file <code>build-windows-&lt;preset&gt;\MapLibre Native.sln</code>. Build the target <code>ALL_BUILD</code> to build all targets, or pick a specific target. Don’t forget to pick a build configuration (<code>Release</code>, <code>RelWithDebInfo</code>, <code>MinSizeRel</code> or <code>Debug</code>), otherwise the project will be built with default configuration (<code>Debug</code>).</p>
 <h2 id="testing"><a class="header" href="#testing">Testing</a></h2>
 <p>If all went well and target <code>mbgl-render</code> or <code>ALL_BUILD</code> was chosen, there should now be a <code>build-windows-&lt;preset&gt;\bin\mbgl-render.exe</code> binary that you can run to generate map tile images. To test that it is working properly, run the following command.</p>
 <pre><code class="language-cmd">.\build-windows-&lt;preset&gt;\bin\mbgl-render.exe --style https://raw.githubusercontent.com/maplibre/demotiles/gh-pages/style.json --output out.png
 </code></pre>
 <p>This should produce an <code>out.png</code> map tile image with the default MapLibre styling from <a href="https://maplibre.org/maplibre-gl-js/docs/examples/display-a-map/">the MapLibre demo</a>.</p>
-<p><img src="images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"><span class="img-wrapper"><img src="images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></span></label></p>
 <h3 id="using-your-own-styletiles"><a class="header" href="#using-your-own-styletiles">Using your own style/tiles</a></h3>
 <p>You can also use the <code>mbgl-render</code> command to render images from your own style or tile set. To do so, you will need a data source and a style JSON file.</p>
 <p>For the purposes of this exercise, you can use the <code>zurich_switzerland.mbtiles</code> from <a href="https://github.com/acalcutt/tileserver-gl/releases/download/test_data/zurich_switzerland.mbtiles">here</a>, and the following <code>style.json</code> file.</p>
@@ -330,7 +330,7 @@ cd maplibre-native
 <pre><code class="language-cmd">.\build-windows-&lt;preset&gt;\bin\mbgl-render.exe --style path\to\style.json --output out.png
 </code></pre>
 <p>This should produce an <code>out.png</code> image in your current directory with a barebones image of the world.</p>
-<p><img src="images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"><span class="img-wrapper"><img src="images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></span></label></p>
 
                     </main>
 
@@ -376,11 +376,11 @@ cd maplibre-native
 
         <script src="../../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../../mark-09e88c2c.min.js"></script>
-        <script src="../../searcher-c2a407aa.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
         <script src="../../clipboard-1626706a.min.js"></script>
         <script src="../../highlight-abc7f01d.js"></script>
-        <script src="../../book-a0b12cfe.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

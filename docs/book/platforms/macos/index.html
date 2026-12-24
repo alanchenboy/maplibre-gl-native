@@ -52,8 +52,8 @@
         <link rel="icon" href="../../favicon-735396af.svg">
         <link rel="shortcut icon" href="../../favicon-e797cf1c.png">
         <link rel="stylesheet" href="../../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../../css/general-2459343d.css">
-        <link rel="stylesheet" href="../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -73,10 +73,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-7ea106a5.js";
+            window.path_to_searchindex_js = "../../searchindex-896df392.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-fd1359ca.js"></script>
+        <script src="../../toc-743eb912.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -214,6 +214,9 @@
                     <main>
                         <h1 id="macos"><a class="header" href="#macos">macOS</a></h1>
 <p>MapLibre Native can be built for macOS. This is mostly used for development.</p>
+<p>The minimum supported macOS version is 14.3. CMake defaults to this version,
+including Qt and <code>MLN_WITH_CORE_ONLY</code> builds. Downstream projects may set
+<code>CMAKE_OSX_DEPLOYMENT_TARGET</code> to a newer version; lower targets are rejected.</p>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
 <p>There are some <a href="https://developer.apple.com/documentation/appkit">AppKit</a> APIs for macOS the source tree. However those are not actively maintained. There is an <a href="https://github.com/maplibre/maplibre-native/discussions/3414">discussion</a> on whether we should remove this code.</p>
@@ -237,7 +240,7 @@
 <pre><code class="language-sh">git clone --recurse-submodules git@github.com:maplibre/maplibre-native.git
 </code></pre>
 <p>Make sure the following Homebrew packages are installed:</p>
-<pre><code class="language-sh">brew install bazelisk webp libuv webp icu4c jpeg-turbo glfw libuv
+<pre><code class="language-sh">brew install bazelisk webp libuv icu4c jpeg-turbo glfw
 brew link icu4c --force
 </code></pre>
 <p>You can get started building the project for macOS using either Bazel or CMake.</p>
@@ -257,8 +260,8 @@ xed platform/macos/MapLibre.xcodeproj
 <pre><code class="language-sh">cmake --preset macos-metal
 </code></pre>
 <p>Build and run the render tests:</p>
-<pre><code class="language-sh">cmake --build build-macos --target mbgl-render-test-runner
-build-macos/mbgl-render-test-runner --manifestPath=metrics/macos-xcode11-release-style.json
+<pre><code class="language-sh">cmake --build build-macos-metal --target mbgl-render-test-runner
+build-macos-metal/mbgl-render-test-runner --manifestPath=metrics/macos-xcode11-release-style.json
 </code></pre>
 <p>Build and run the C++ Tests:</p>
 <pre><code class="language-sh">cmake --build build-macos-metal --target mbgl-test-runner
@@ -283,7 +286,7 @@ open out.png
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="../../platforms/ios/dev-apps.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../../platforms/ios/ios-webgpu.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
@@ -297,7 +300,7 @@ open out.png
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="../../platforms/ios/dev-apps.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../../platforms/ios/ios-webgpu.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
@@ -323,11 +326,11 @@ open out.png
 
         <script src="../../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../../mark-09e88c2c.min.js"></script>
-        <script src="../../searcher-c2a407aa.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
         <script src="../../clipboard-1626706a.min.js"></script>
         <script src="../../highlight-abc7f01d.js"></script>
-        <script src="../../book-a0b12cfe.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

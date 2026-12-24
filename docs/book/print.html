@@ -53,8 +53,8 @@
         <link rel="icon" href="favicon-735396af.svg">
         <link rel="shortcut icon" href="favicon-e797cf1c.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-2459343d.css">
-        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -74,10 +74,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7ea106a5.js";
+            window.path_to_searchindex_js = "searchindex-896df392.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fd1359ca.js"></script>
+        <script src="toc-743eb912.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -243,7 +243,7 @@ Mapbox Style Spec. Since it is derived from Mapbox’s original work it also use
 <h3 id="glfw"><a class="header" href="#glfw">GLFW</a></h3>
 <p>You can find an app that uses GLFW in <a href="https://github.com/maplibre/maplibre-native/tree/main/platform/glfw"><code>platform/glfw</code></a>. It works on macOS, Linux and Windows. The app shows an interactive map that can be interacted with. Since GLFW adds relatively little complexity this app is used a lot for development. You can also learn about the C++ API by studying the source code of the GLFW app.</p>
 <h2 id="rendering-backends"><a class="header" href="#rendering-backends">Rendering Backends</a></h2>
-<p>Originally the project only supported OpenGL 2.0. In 2023, the <a href="https://github.com/maplibre/maplibre-native/blob/main/design-proposals/2022-10-27-rendering-modularization.md">renderer was modularized</a> allowing for the implementation of alternate rendering backends. The first alternate rendering backend that was implemented was <a href="https://maplibre.org/news/2024-01-19-metal-support-for-maplibre-native-ios-is-here/">Metal</a>, followed by <a href="https://maplibre.org/news/2024-12-12-maplibre-android-vulkan/">Vulkan</a>. In the future other rendering backends could be implemented such as WebGPU.</p>
+<p>Originally the project only supported OpenGL 2.0. In 2023, the <a href="https://github.com/maplibre/maplibre-native/blob/main/design-proposals/2022-10-27-rendering-modularization.md">renderer was modularized</a> allowing for the implementation of alternate rendering backends. The first alternate rendering backend that was implemented was <a href="https://maplibre.org/news/2024-01-19-metal-support-for-maplibre-native-ios-is-here/">Metal</a>, followed by <a href="https://maplibre.org/news/2024-12-12-maplibre-android-vulkan/">Vulkan</a>, and recently <a href="https://maplibre.org/news/2025-10-04-maplibre-newsletter-september-2025/">WebGPU</a>.</p>
 <p>What platforms support which rendering backend can be found below.</p>
 <div class="table-wrapper">
 <table>
@@ -251,8 +251,8 @@ Mapbox Style Spec. Since it is derived from Mapbox’s original work it also use
 <tr><th>Platform</th><th>OpenGL ES 3.0</th><th>Vulkan 1.0</th><th>Metal</th><th>WebGPU</th></tr>
 </thead>
 <tbody>
-<tr><td>Android</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
-<tr><td>iOS</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td></tr>
+<tr><td>Android</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td></tr>
+<tr><td>iOS</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td></tr>
 <tr><td>Linux</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td></tr>
 <tr><td>Windows</td><td>✅</td><td>❌</td><td>❌</td><td>❓</td></tr>
 <tr><td>macOS</td><td>❌</td><td>✅</td><td>✅<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup></td><td>✅</td></tr>
@@ -288,7 +288,7 @@ Mapbox Style Spec. Since it is derived from Mapbox’s original work it also use
 <p>Issue reported, see <a href="https://github.com/maplibre/maplibre-native/issues/2928">#2928</a>. <a href="#fr-2-1">↩</a></p>
 </li>
 <li id="footnote-3">
-<p>Some targets are supported, see <a href="platforms/ios/README.html#cmake">here</a>. <a href="#fr-3-1">↩</a></p>
+<p>Some targets are supported, see <a href="platforms/ios#cmake">here</a>. <a href="#fr-3-1">↩</a></p>
 </li>
 </ol>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -304,6 +304,12 @@ cd platform/android
 <h2 id="requirements"><a class="header" href="#requirements">Requirements</a></h2>
 <p><a href="https://developer.android.com/studio">Android Studio</a> needs to be installed.</p>
 <p>Open the <code>platform/android</code> directory to get started.</p>
+<h3 id="nix"><a class="header" href="#nix">Nix</a></h3>
+<p>With <a href="https://nixos.org">Nix</a> and flakes enabled, you can build from the command line instead. Running <code>nix develop .#android</code> in the root of the repository opens a shell with a JDK and an Android SDK that has the NDK version the build expects:</p>
+<pre><code class="language-bash">nix develop .#android
+cd platform/android
+./gradlew :MapLibreAndroidTestApp:assembleVulkanDebug
+</code></pre>
 <h2 id="setting-an-api-key"><a class="header" href="#setting-an-api-key">Setting an API Key</a></h2>
 <p><em>The test application (used for development purposes) uses MapTiler vector tiles, which require a MapTiler account and API key.</em></p>
 <p>With the first Gradle invocation, Gradle will take the value of the <code>MLN_API_KEY</code> environment variable and save it to <code>MapLibreAndroidTestApp/src/main/res/values/developer-config.xml</code>. If the environment variable wasn’t set, you can edit <code>developer-config.xml</code> manually and add your API key to the <code>api_key</code> resource.</p>
@@ -316,7 +322,7 @@ cd platform/android
 <h2 id="kotlin"><a class="header" href="#kotlin">Kotlin</a></h2>
 <p>All new code should be written in <a href="https://kotlinlang.org/">Kotlin</a>.</p>
 <h2 id="style-checking"><a class="header" href="#style-checking">Style Checking</a></h2>
-<p>To check Kotlin style, we use <a href="https://pinterest.github.io/ktlint/">ktlint</a>. This linter is based on the <a href="https://kotlinlang.org/docs/coding-conventions.html">official Kotlin coding conventions</a>. We intergrate with it using the <a href="https://github.com/jeremymailen/kotlinter-gradle">kotlinder</a> Gradle plugin.</p>
+<p>To check Kotlin style, we use <a href="https://pinterest.github.io/ktlint/">ktlint</a>. This linter is based on the <a href="https://kotlinlang.org/docs/coding-conventions.html">official Kotlin coding conventions</a>. We integrate with it using the <a href="https://github.com/jeremymailen/kotlinter-gradle">kotlinder</a> Gradle plugin.</p>
 <p>To check the style of all Kotlin source files, use:</p>
 <pre><code>$ ./gradlew checkStyle
 </code></pre>
@@ -324,7 +330,7 @@ cd platform/android
 <pre><code>$ ./gradlew formatKotlin
 </code></pre>
 <h2 id="profiling"><a class="header" href="#profiling">Profiling</a></h2>
-<p>See <a href="/profiling/tracy-profiling.html">Tracy Profiling</a> to understand how Tracy can be used for profiling.</p>
+<p>See <a href="#tracy-profiling">Tracy Profiling</a> to understand how Tracy can be used for profiling.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="maplibre-android-tests"><a class="header" href="#maplibre-android-tests">MapLibre Android Tests</a></h1>
 <h2 id="render-tests"><a class="header" href="#render-tests">Render Tests</a></h2>
@@ -364,6 +370,12 @@ adb shell "run-as org.maplibre.render_test_runner unzip -o /data/local/tmp/data.
 <p>Now download the <code>actual.png</code> in <code>metrics/integration/render-tests/background-color/literal</code> with the Device Explorer. Replace the corresponding <code>expected.png</code> on your local file system. Upload the new render test data again and run the test app once more.</p>
 <img width="800" alt="image" src="https://github.com/maplibre/maplibre-native/assets/649392/04734c6a-9cf1-489a-b9bb-8d857581261c">
 <p>Of we don’t want to commit this change. But know you can add and debug (Android) render tests.</p>
+<h3 id="adding-alternate-expected-images"><a class="header" href="#adding-alternate-expected-images">Adding Alternate Expected Images</a></h3>
+<p>You can add alternate expected images by coping the <code>actual.png</code> to a file that starts with <code>expected</code>. You can use the following command:</p>
+<pre><code>render_test_name=tile-lod/zoom-shift
+adb exec-out run-as org.maplibre.render_test_runner cat files/metrics/integration/render-tests/$render_test_name/actual.png &gt; metrics/integration/render-tests/$render_test_name/expected-android.png
+</code></pre>
+<p>Which will pull <code>tile-lod/zoom-shift/actual.png</code> and save it as <code>tile-lod/zoom-shift/expected-android.png</code>.</p>
 <h2 id="instrumentation-tests"><a class="header" href="#instrumentation-tests">Instrumentation Tests</a></h2>
 <p>To run the instrumentation tests, choose the “Instrumentation Tests” run configuration.</p>
 <p>Your device needs remain unlocked for the duration of the tests.</p>
@@ -492,14 +504,14 @@ scripts/aws-device-farm/plot-android-benchmark-results.py
 <pre><code>aws s3 sync s3://maplibre-native/android-benchmark-render/ .
 </code></pre>
 <h2 id="benchmarks-in-pull-request"><a class="header" href="#benchmarks-in-pull-request">Benchmarks in Pull Request</a></h2>
-<p>To run the benchmarks (for Android) include the following line on a PR comment:</p>
+<p>To run the benchmarks, add a line starting with <code>!benchmark</code> to a PR comment, with <code>android</code> on that same line (case-insensitive):</p>
 <pre><code>!benchmark android
 </code></pre>
 <p>A file with the benchmark results will be added to the workflow summary, which you can compare with the previous results in the bucket.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="release-maplibre-android"><a class="header" href="#release-maplibre-android">Release MapLibre Android</a></h1>
-<p>We make MapLibre Android releases as a downloadable asset on <a href="https://github.com/maplibre/maplibre-native/releases?q=android&amp;expanded=true">GitHub</a> as well as to <a href="https://central.sonatype.com/artifact/org.maplibre.gl/android-sdk/versions">Maven Central</a>. Specifically we make use of a Sonatype OSSHR repository provided by Maven Central.</p>
-<p>Also see the current <a href="platforms/release-policy.html">release policy</a>.</p>
+<p>We make MapLibre Android releases as a downloadable asset on <a href="https://github.com/maplibre/maplibre-native/releases?q=android&amp;expanded=true">GitHub</a> as well as to <a href="https://central.sonatype.com/artifact/org.maplibre.gl/android-sdk/versions">Maven Central</a>.</p>
+<p>Also see the current <a href="#release-policy">release policy</a>.</p>
 <h2 id="making-a-release"><a class="header" href="#making-a-release">Making a release</a></h2>
 <p>To make an Android release, do the following:</p>
 <ol>
@@ -520,14 +532,114 @@ scripts/aws-device-farm/plot-android-benchmark-results.py
 </ul>
 </li>
 <li>
-<p>Once the PR is merged, the <a href="https://github.com/maplibre/maplibre-native/blob/main/.github/workflows/android-release.yml"><code>android-release.yml</code></a> workflow will run automatically to make the release.</p>
+<p>Once the PR is merged, the <a href="https://github.com/maplibre/maplibre-native/blob/main/.github/workflows/android-release.yml"><code>android-release.yml</code></a> workflow will run automatically to make the release. It builds every published <a href="#build-flavors">build flavor</a> as a release and a debug build, and signs the publications of each with the <code>publish&lt;Variant&gt;Publications</code> Gradle task (e.g. <code>publishOpenglWithPluginApiReleasePublications</code>). Each build uploads its publications to Maven Central as a deployment, which Maven Central validates but does not publish yet. Only when all builds have succeeded does the workflow publish all deployments. Deployments of a release that is abandoned after a failure can be dropped in the <a href="https://central.sonatype.com/publishing/deployments">Central Portal</a>.</p>
 </li>
 </ol>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="build-flavors"><a class="header" href="#build-flavors">Build Flavors</a></h1>
+<p>The rendering backend is selected at build time through Gradle product flavors. For OpenGL ES and Vulkan, there are also flavors that export the experimental C plugin API.</p>
+<h2 id="overview-1"><a class="header" href="#overview-1">Overview</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Flavor</th><th>Rendering backend</th><th>Plugin API</th><th>Status</th><th>Maven Central artifact</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>opengl</code></td><td>OpenGL ES</td><td>No</td><td>Stable</td><td><code>org.maplibre.gl:android-sdk-opengl</code></td><td>Widest device compatibility</td></tr>
+<tr><td><code>vulkan</code></td><td>Vulkan</td><td>No</td><td>Stable</td><td><code>org.maplibre.gl:android-sdk-vulkan</code>, <code>org.maplibre.gl:android-sdk</code></td><td>Default, better performance on modern devices</td></tr>
+<tr><td><code>multiBackend</code></td><td>OpenGL ES + Vulkan</td><td>No</td><td>Experimental</td><td><code>org.maplibre.gl:android-sdk-vulkan-opengl</code></td><td>Both backends in one AAR, chosen at runtime</td></tr>
+<tr><td><code>openglWithPluginApi</code></td><td>OpenGL ES</td><td>Yes</td><td>Experimental</td><td><code>org.maplibre.gl:android-sdk-opengl-with-plugin-api</code></td><td></td></tr>
+<tr><td><code>vulkanWithPluginApi</code></td><td>Vulkan</td><td>Yes</td><td>Experimental</td><td><code>org.maplibre.gl:android-sdk-vulkan-with-plugin-api</code>, <code>org.maplibre.gl:android-sdk-with-plugin-api</code></td><td></td></tr>
+<tr><td><code>multiBackendWithPluginApi</code></td><td>OpenGL ES + Vulkan</td><td>Yes</td><td>Experimental</td><td><code>org.maplibre.gl:android-sdk-vulkan-opengl-with-plugin-api</code></td><td></td></tr>
+<tr><td><code>webgpuDawn</code></td><td>WebGPU (Dawn)</td><td>No</td><td>Experimental</td><td>not published</td><td>Uses Vulkan internally, see <a href="#webgpu-on-android">WebGPU</a></td></tr>
+<tr><td><code>webgpuWgpu</code></td><td>WebGPU (wgpu-native)</td><td>No</td><td>Experimental</td><td>not published</td><td>Uses Vulkan internally, arm64-v8a only, see <a href="#webgpu-on-android">WebGPU</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Each published flavor also has a debug artifact, with a <code>-debug</code> postfix (e.g. <code>android-sdk-vulkan-debug</code> or <code>android-sdk-opengl-with-plugin-api-debug</code>).</p>
+<p>The <code>*WithPluginApi</code> flavors are the same as the flavor they are named after, but their native library also exports the C plugin API (<a href="https://github.com/maplibre/maplibre-native/blob/main/include/mln/plugin/plugin_api.h"><code>include/mln/plugin/plugin_api.h</code></a>). The plugin API does not support WebGPU. The <a href="https://github.com/maplibre/maplibre-native/tree/main/plugins/demo/android">n-gon layer demo app</a> in <code>plugins/demo/android</code> uses <code>multiBackendWithPluginApi</code>, and a plugin module built against one of these flavors works with any of them.</p>
+<h2 id="building-a-flavor"><a class="header" href="#building-a-flavor">Building a flavor</a></h2>
+<p>The flavor name is part of the Gradle task. For the test app:</p>
+<pre><code class="language-bash">cd platform/android
+
+# OpenGL ES
+./gradlew :MapLibreAndroidTestApp:installOpenglDebug
+
+# Vulkan
+./gradlew :MapLibreAndroidTestApp:installVulkanDebug
+
+# WebGPU (Dawn)
+./gradlew :MapLibreAndroidTestApp:installWebgpuDawnDebug
+
+# WebGPU (wgpu-native)
+./gradlew :MapLibreAndroidTestApp:installWebgpuWgpuDebug
+
+# Both OpenGL ES and Vulkan, backend chosen at runtime
+./gradlew :MapLibreAndroidTestApp:installMultiBackendDebug
+</code></pre>
+<p>The same pattern applies to the library module (<code>MapLibreAndroid</code>). Unlike the test app, it also has the <code>*WithPluginApi</code> flavors:</p>
+<pre><code class="language-bash">./gradlew :MapLibreAndroid:assembleVulkanRelease
+./gradlew :MapLibreAndroid:assembleVulkanWithPluginApiRelease
+</code></pre>
+<h2 id="selecting-in-android-studio"><a class="header" href="#selecting-in-android-studio">Selecting in Android Studio</a></h2>
+<p>In Android Studio, use the <strong>Build Variants</strong> panel (View &gt; Tool Windows &gt; Build Variants) to pick the flavor. Each module will show a dropdown combining the flavor and build type, e.g. <code>vulkanDebug</code> or <code>openglRelease</code>.</p>
+<h2 id="how-it-works"><a class="header" href="#how-it-works">How it works</a></h2>
+<p>Each flavor sets different CMake arguments:</p>
+<ul>
+<li><code>opengl</code>: <code>-DMLN_WITH_OPENGL=ON</code></li>
+<li><code>vulkan</code>: <code>-DMLN_WITH_VULKAN=ON</code></li>
+<li><code>webgpuDawn</code>: <code>-DMLN_WITH_WEBGPU=ON</code>, <code>-DMLN_WEBGPU_IMPL_DAWN=ON</code></li>
+<li><code>webgpuWgpu</code>: <code>-DMLN_WITH_WEBGPU=ON</code>, <code>-DMLN_WEBGPU_IMPL_WGPU=ON</code></li>
+<li><code>multiBackend</code>: <code>-DMLN_ANDROID_MULTI_BACKEND=ON</code></li>
+<li><code>*WithPluginApi</code>: the arguments of the flavor they are named after, and <code>-DMLN_WITH_PLUGINS=ON</code></li>
+</ul>
+<p>Most flavors compile in only one backend, which is fixed for the lifetime of the app. <code>multiBackend</code> and <code>multiBackendWithPluginApi</code> are the exception - they ship both the OpenGL ES and Vulkan native libraries and pick one at runtime.</p>
+<p>Renderer-specific Java code is split between flavor-specific source sets (<code>src/opengl/</code>, <code>src/vulkan/</code>, <code>src/multiBackend/</code>) and shared per-backend code in <code>src/sharedRenderer/opengl/</code> and <code>src/sharedRenderer/vulkan/</code>. The <code>*WithPluginApi</code> flavors use the source sets of the flavor they are named after.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="webgpu-on-android"><a class="header" href="#webgpu-on-android">WebGPU on Android</a></h1>
+<p>Two WebGPU implementations are supported: <strong>Dawn</strong> (Google, C++) and <strong>wgpu-native</strong> (Rust). Both use Vulkan internally on Android. The Gradle product flavors are <code>webgpuDawn</code> and <code>webgpuWgpu</code>, sharing the <code>src/vulkan/</code> and <code>src/sharedRenderer/vulkan/</code> Java source sets.</p>
+<h2 id="building-with-dawn"><a class="header" href="#building-with-dawn">Building with Dawn</a></h2>
+<p>Dawn is fetched and built from source via CMake <code>FetchContent</code>, so no extra setup is needed. First build is slow (~20 min) because of Dawn’s dependencies (abseil, SPIRV-Tools, Tint, etc.).</p>
+<p><strong>Android Studio:</strong> Open the <strong>Build Variants</strong> panel (View &gt; Tool Windows &gt; Build Variants) and select <code>webgpuDawnDebug</code> for both <code>:MapLibreAndroid</code> and <code>:MapLibreAndroidTestApp</code>, then run normally.</p>
+<p><strong>Terminal:</strong></p>
+<pre><code class="language-bash">cd platform/android
+./gradlew :MapLibreAndroidTestApp:installWebgpuDawnDebug
+</code></pre>
+<h2 id="building-with-wgpu-native"><a class="header" href="#building-with-wgpu-native">Building with wgpu-native</a></h2>
+<p>wgpu-native requires a pre-built static library for the target ABI. The <code>webgpuWgpu</code> flavor is currently limited to <code>arm64-v8a</code>.</p>
+<h3 id="1-cross-compile-wgpu-native-for-android"><a class="header" href="#1-cross-compile-wgpu-native-for-android">1. Cross-compile wgpu-native for Android</a></h3>
+<p>Install the Rust Android target:</p>
+<pre><code class="language-bash">rustup target add aarch64-linux-android
+</code></pre>
+<p>Point cargo at the NDK linker. Create or edit <code>~/.cargo/config.toml</code>:</p>
+<pre><code class="language-toml">[target.aarch64-linux-android]
+linker = "&lt;NDK_PATH&gt;/toolchains/llvm/prebuilt/&lt;host&gt;/bin/aarch64-linux-android26-clang"
+</code></pre>
+<p>Replace <code>&lt;NDK_PATH&gt;</code> with the path to your Android NDK and <code>&lt;host&gt;</code> with your platform (e.g. <code>darwin-x86_64</code> on macOS).</p>
+<p>Then build:</p>
+<pre><code class="language-bash">cd vendor/wgpu-native
+cargo build --release --target aarch64-linux-android
+</code></pre>
+<p>This produces <code>vendor/wgpu-native/target/aarch64-linux-android/release/libwgpu_native.a</code>, which the CMake build picks up automatically.</p>
+<h3 id="2-build-and-install"><a class="header" href="#2-build-and-install">2. Build and install</a></h3>
+<p><strong>Android Studio:</strong> Select <code>webgpuWgpuDebug</code> in the Build Variants panel and run.</p>
+<p><strong>Terminal:</strong></p>
+<pre><code class="language-bash">cd platform/android
+./gradlew :MapLibreAndroidTestApp:installWebgpuWgpuDebug
+</code></pre>
+<h2 id="debugging-wgpu-native"><a class="header" href="#debugging-wgpu-native">Debugging wgpu-native</a></h2>
+<p>wgpu-native logs are routed to Android logcat under the <code>wgpu-native</code> tag (warnings and errors by default). Rust panic messages appear under <code>wgpu-native-stderr</code>. Filter with:</p>
+<pre><code class="language-bash">adb logcat -s wgpu-native:W wgpu-native-stderr:E
+</code></pre>
+<p>To increase verbosity, change <code>WGPULogLevel_Warn</code> to <code>WGPULogLevel_Info</code> (or <code>Debug</code> / <code>Trace</code>) in <code>android_webgpu_renderer_backend.cpp</code>.</p>
+<h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
+<p>The native backend is in <code>MapLibreAndroid/src/cpp/android_webgpu_renderer_backend.cpp</code>. It uses <code>#if MLN_WEBGPU_IMPL_DAWN</code> / <code>#elif MLN_WEBGPU_IMPL_WGPU</code> for the API differences, same pattern as the desktop backends.</p>
+<p>wgpu-native’s adapter request forces <code>backendType = Vulkan</code> — without this it may pick GL on some emulators, which can’t present to an ANativeWindow surface.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="maplibre-ios-developer-guide"><a class="header" href="#maplibre-ios-developer-guide">MapLibre iOS Developer Guide</a></h1>
 <h2 id="bazel"><a class="header" href="#bazel">Bazel</a></h2>
 <p><a href="https://bazel.build/">Bazel</a> is used for building on iOS.</p>
-<p>You can generate an Xcode project thanks to <a href="https://github.com/MobileNativeFoundation/rules_xcodeproj">rules_xcodeproj</a> intergration.</p>
+<p>You can generate an Xcode project thanks to <a href="https://github.com/MobileNativeFoundation/rules_xcodeproj">rules_xcodeproj</a> integration.</p>
 <p>You need to install <a href="https://github.com/bazelbuild/bazelisk">bazelisk</a>, which is a wrapper around Bazel which ensures that the version specified in <code>.bazelversion</code> is used.</p>
 <pre><code>brew install bazelisk
 </code></pre>
@@ -564,17 +676,21 @@ Confirm that no errors are shown.</p>
 <p>It is also possible to build and run the test application in a simulator from the command line without opening Xcode.</p>
 <pre><code>bazel run //platform/ios:App --//:renderer=metal
 </code></pre>
-<p>You can also build targets from the command line. For example, if you want to build your own XCFramework, see the ‘Build XCFramework’ step in the <a href=".github/workflows/ios-ci.yml">iOS CI workflow</a>.</p>
+<p>You can also build targets from the command line. For example, if you want to build your own XCFramework, see the ‘Build XCFramework’ step in the <a href="https://github.com/maplibre/maplibre-native/blob/main/.github/workflows/ios-ci.yml">iOS CI workflow</a>.</p>
 <h2 id="cmake"><a class="header" href="#cmake">CMake</a></h2>
 <p>It is also possible to generate an Xcode project using CMake. As of February 2025, targets <code>mbgl-core</code>, <code>ios-sdk-static</code> and <code>app</code> (Objective-C development app) are supported.</p>
-<pre><code>cmake --preset ios -DDEVELOPMENT_TEAM_ID=YOUR_TEAM_ID
+<pre><code>cmake --preset ios-metal -DDEVELOPMENT_TEAM_ID=YOUR_TEAM_ID
 xed build-ios/MapLibre\ Native.xcodeproj
 </code></pre>
 <h2 id="distribution"><a class="header" href="#distribution">Distribution</a></h2>
-<p>MapLibre iOS is distributed as an XCFramework via the <a href="https://github.com/maplibre/maplibre-gl-native-distribution">maplibre/maplibre-gl-native-distribution</a> repository. See <a href="#release-maplibre-ios">Release MapLibre iOS</a> for the release process. Refer to the <a href="https://github.com/maplibre/maplibre-native/blob/main/.github/workflows/ios-ci.yml"><code>ios-ci.yml</code></a> workflow for an up-to-date recipe for building an XCFramework. As of February 2025 we use:</p>
+<p>MapLibre iOS is distributed as an XCFramework via the <a href="https://github.com/maplibre/maplibre-gl-native-distribution">maplibre/maplibre-gl-native-distribution</a> repository. See <a href="#release-maplibre-ios">Release MapLibre iOS</a> for the release process. Refer to the <a href="https://github.com/maplibre/maplibre-native/blob/main/.github/workflows/ios-release.yml"><code>ios-release.yml</code></a> workflow for an up-to-date recipe for building an XCFramework. From <code>platform/ios</code>, run:</p>
 <pre><code>bazel build --compilation_mode=opt --features=dead_strip,thin_lto --objc_enable_binary_stripping \
-  --apple_generate_dsym --output_groups=+dsyms --//:renderer=metal //platform/ios:MapLibre.dynamic --embed_label=maplibre_ios_"$(cat VERSION)"
+  --apple_generate_dsym --//:renderer=metal //platform/ios:MapLibre.dynamic --embed_label=maplibre_ios_"$(cat VERSION)"
 </code></pre>
+<p>The dynamic XCFramework includes device and simulator dSYMs in each slice’s <code>dSYMs</code> directory, referenced by <code>DebugSymbolsPath</code> in its root <code>Info.plist</code>. A separate debug-symbol ZIP is no longer published. The static XCFramework retains debug information in its object files for inclusion in the consuming application’s dSYM.</p>
+<h3 id="plugin-api"><a class="header" href="#plugin-api">Plugin API</a></h3>
+<p>A build of MapLibre iOS with the experimental C plugin API enabled is distributed separately as a Swift package at <a href="https://github.com/maplibre/maplibre-ios-with-plugin-api">maplibre/maplibre-ios-with-plugin-api</a>. Its <code>MapLibre</code> product is a drop-in replacement for the standard one: use <code>import MapLibre</code> as usual. The framework additionally exports <code>mln_plugin_register_v1</code>. Plugin packages should depend only on the header-only <code>MapLibrePluginApi</code> product from that package and include <code>&lt;mln/plugin/plugin_api.h&gt;</code>. Use only one MapLibre package per application, as both frameworks define the same module and Objective-C classes.</p>
+<p>To build the plugin-enabled XCFramework, add <code>--//:plugins=true</code> to the command above.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="ios-tests"><a class="header" href="#ios-tests">iOS Tests</a></h1>
 <h2 id="ios-unit-tests"><a class="header" href="#ios-unit-tests">iOS Unit Tests</a></h2>
@@ -625,7 +741,19 @@ xcrun simctl listapps booted
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="release-maplibre-ios"><a class="header" href="#release-maplibre-ios">Release MapLibre iOS</a></h1>
 <p>We make iOS releases to GitHub (a downloadable XCFramework), the <a href="https://swiftpackageindex.com/maplibre/maplibre-gl-native-distribution">Swift Package Index</a> and <a href="https://cocoapods.org/">CocoaPods</a>. Everyone with write access to the repository is able to make releases using the instructions below.</p>
-<p>Also see the current <a href="platforms/release-policy.html">release policy</a>.</p>
+<p>Each release is published to two Swift package repositories. The <code>ios-release.yml</code> workflow dispatches their <code>release.yml</code> workflows, which point the binary target at an XCFramework of the GitHub release:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Repository</th><th>XCFramework</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/maplibre/maplibre-gl-native-distribution">maplibre/maplibre-gl-native-distribution</a></td><td><code>MapLibre.dynamic.xcframework.zip</code></td></tr>
+<tr><td><a href="https://github.com/maplibre/maplibre-ios-with-plugin-api">maplibre/maplibre-ios-with-plugin-api</a></td><td><code>MapLibre.dynamic.plugins.xcframework.zip</code>, built with <code>--//:plugins=true</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Also see the current <a href="#release-policy">release policy</a>.</p>
 <h2 id="making-a-release-1"><a class="header" href="#making-a-release-1">Making a release</a></h2>
 <ol>
 <li>
@@ -655,7 +783,7 @@ The heading in the changelog must match <code>## &lt;VERSION&gt;</code> exactly,
 <h1 id="development-apps"><a class="header" href="#development-apps">Development Apps</a></h1>
 <p>There are two iOS apps available in the repo that you can use for MapLibre Native development. One Objective-C based app and a Swift based app.</p>
 <h2 id="objective-c-app"><a class="header" href="#objective-c-app">Objective-C App</a></h2>
-<p>This app is available as “App” in the <a href="platforms/ios/README.html">generated Xcode project</a>.</p>
+<p>This app is available as “App” in the <a href="platforms/ios">generated Xcode project</a>.</p>
 <p>The source code lives in <code>platform/ios/app</code>.</p>
 <p>You can also build and run it from the command line with:</p>
 <pre><code>bazel run --//:renderer=metal //platform/ios:App
@@ -666,7 +794,7 @@ The heading in the changelog must match <code>## &lt;VERSION&gt;</code> exactly,
 
 <h2 id="swift-app"><a class="header" href="#swift-app">Swift App</a></h2>
 <p>The Swift App is mainly used to demo usage patterns in the <a href="#examples">example documentation</a>.</p>
-<p>This app is available as “MapLibreApp” in the <a href="platforms/ios/README.html">generated Xcode project</a>.</p>
+<p>This app is available as “MapLibreApp” in the <a href="platforms/ios">generated Xcode project</a>.</p>
 <p>The source code lives in <code>platform/ios/swift-app</code>.</p>
 <p align="center">
   <img width="300" alt="Swift app screenshot" src="https://github.com/user-attachments/assets/87f4cea4-40dd-4744-a935-c7cebd6887f1" />
@@ -676,8 +804,92 @@ The heading in the changelog must match <code>## &lt;VERSION&gt;</code> exactly,
 <pre><code>bazel run --//:renderer=metal //platform/ios/app-swift:MapLibreApp
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="rendering-backends-1"><a class="header" href="#rendering-backends-1">Rendering Backends</a></h1>
+<p>MapLibre Native for iOS supports multiple rendering backends. The backend is selected at build time through CMake presets.</p>
+<h2 id="available-backends"><a class="header" href="#available-backends">Available backends</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Preset</th><th>Backend</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ios-metal</code></td><td>Metal</td><td>Stable</td><td>Default, recommended for production</td></tr>
+<tr><td><code>ios-webgpu-dawn</code></td><td>WebGPU (Dawn)</td><td>Experimental</td><td>Uses Metal internally, see <a href="#webgpu-on-ios">WebGPU</a></td></tr>
+<tr><td><code>ios-webgpu-wgpu</code></td><td>WebGPU (wgpu-native)</td><td>Experimental</td><td>Uses Metal internally, see <a href="#webgpu-on-ios">WebGPU</a></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="building-with-a-specific-backend"><a class="header" href="#building-with-a-specific-backend">Building with a specific backend</a></h2>
+<p>Each preset generates an Xcode project in its own build directory:</p>
+<pre><code class="language-bash"># Metal (default)
+cmake --preset ios-metal -DDEVELOPMENT_TEAM_ID=YOUR_TEAM_ID
+xed build-ios/MapLibre\ Native.xcodeproj
+
+# WebGPU (Dawn)
+cmake --preset ios-webgpu-dawn -DDEVELOPMENT_TEAM_ID=YOUR_TEAM_ID
+xed build-ios-webgpu-dawn/MapLibre\ Native.xcodeproj
+
+# WebGPU (wgpu-native)
+cmake --preset ios-webgpu-wgpu -DDEVELOPMENT_TEAM_ID=YOUR_TEAM_ID
+xed build-ios-webgpu-wgpu/MapLibre\ Native.xcodeproj
+</code></pre>
+<p>Then build the <code>app</code> target in Xcode, or from the command line:</p>
+<pre><code class="language-bash">cmake --build build-ios-webgpu-wgpu -- -sdk iphonesimulator -arch arm64
+</code></pre>
+<h2 id="how-it-works-1"><a class="header" href="#how-it-works-1">How it works</a></h2>
+<p>Each preset passes different CMake variables that control which native rendering code gets compiled:</p>
+<ul>
+<li><code>ios-metal</code>: <code>-DMLN_WITH_METAL=ON</code></li>
+<li><code>ios-webgpu-dawn</code>: <code>-DMLN_WITH_WEBGPU=ON -DMLN_WEBGPU_IMPL_DAWN=ON</code></li>
+<li><code>ios-webgpu-wgpu</code>: <code>-DMLN_WITH_WEBGPU=ON -DMLN_WEBGPU_IMPL_WGPU=ON</code></li>
+</ul>
+<p>Only one backend is active per build. The Objective-C layer is shared across backends, with renderer-specific code selected at compile time via <code>#if MLN_WEBGPU_IMPL_DAWN</code> / <code>#elif MLN_WEBGPU_IMPL_WGPU</code> conditionals in <code>MLNMapView+WebGPU.mm</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="webgpu-on-ios"><a class="header" href="#webgpu-on-ios">WebGPU on iOS</a></h1>
+<p>The iOS platform supports WebGPU as a rendering backend alongside Metal. There are two WebGPU implementations: <strong>Dawn</strong> (Google) and <strong>wgpu-native</strong> (Rust). Both use Metal as the GPU backend on iOS.</p>
+<h2 id="building-with-dawn-1"><a class="header" href="#building-with-dawn-1">Building with Dawn</a></h2>
+<p>Dawn is fetched and built from source via CMake <code>FetchContent</code>, so no extra setup is needed. The first build takes a while because Dawn pulls in abseil, SPIRV-Tools, Tint, etc. Subsequent builds are incremental.</p>
+<pre><code class="language-bash">cmake --preset ios-webgpu-dawn
+cmake --build build-ios-webgpu-dawn -- -sdk iphonesimulator -arch arm64
+</code></pre>
+<h2 id="building-with-wgpu-native-1"><a class="header" href="#building-with-wgpu-native-1">Building with wgpu-native</a></h2>
+<p>wgpu-native requires a pre-built static library for the target architecture. The CMake build will attempt to build it from source if cargo is available, but cross-compilation for iOS needs some setup.</p>
+<h3 id="1-install-the-rust-ios-targets"><a class="header" href="#1-install-the-rust-ios-targets">1. Install the Rust iOS targets</a></h3>
+<pre><code class="language-bash"># For simulator (Apple Silicon Mac)
+rustup target add aarch64-apple-ios-sim
+
+# For device
+rustup target add aarch64-apple-ios
+</code></pre>
+<h3 id="2-cross-compile-wgpu-native"><a class="header" href="#2-cross-compile-wgpu-native">2. Cross-compile wgpu-native</a></h3>
+<p>For the iOS Simulator:</p>
+<pre><code class="language-bash">cd vendor/wgpu-native
+BINDGEN_EXTRA_CLANG_ARGS="--target=arm64-apple-ios -isysroot $(xcrun --sdk iphoneos --show-sdk-path)" \
+  cargo build --release --target aarch64-apple-ios-sim \
+  --no-default-features --features metal,wgsl,spirv,glsl
+</code></pre>
+<p>For a physical device:</p>
+<pre><code class="language-bash">cd vendor/wgpu-native
+BINDGEN_EXTRA_CLANG_ARGS="--target=arm64-apple-ios -isysroot $(xcrun --sdk iphoneos --show-sdk-path)" \
+  cargo build --release --target aarch64-apple-ios \
+  --no-default-features --features metal,wgsl,spirv,glsl
+</code></pre>
+<p>The <code>BINDGEN_EXTRA_CLANG_ARGS</code> environment variable is required so that bindgen’s macro fallback can find iOS system headers when generating FFI bindings.</p>
+<p>This produces <code>vendor/wgpu-native/target/&lt;target&gt;/release/libwgpu_native.a</code>, which the CMake build picks up automatically.</p>
+<h3 id="3-configure-and-build"><a class="header" href="#3-configure-and-build">3. Configure and build</a></h3>
+<pre><code class="language-bash">cmake --preset ios-webgpu-wgpu
+cmake --build build-ios-webgpu-wgpu -- -sdk iphonesimulator -arch arm64
+</code></pre>
+<p>If the pre-built library is not found and cargo is available, CMake will attempt to build wgpu-native automatically during configuration.</p>
+<h2 id="implementation-notes"><a class="header" href="#implementation-notes">Implementation notes</a></h2>
+<p>The native backend lives in <code>platform/ios/src/MLNMapView+WebGPU.mm</code>. It uses <code>#if MLN_WEBGPU_IMPL_DAWN</code> / <code>#elif MLN_WEBGPU_IMPL_WGPU</code> conditionals for the API differences between the two implementations, following the same pattern as the Android and desktop backends.</p>
+<p>Both backends use a plain <code>UIView</code> with a <code>CAMetalLayer</code> (not <code>MTKView</code>) for the WebGPU surface. The rendering view has <code>userInteractionEnabled = NO</code> so touch events pass through to the parent <code>MLNMapView</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="macos"><a class="header" href="#macos">macOS</a></h1>
 <p>MapLibre Native can be built for macOS. This is mostly used for development.</p>
+<p>The minimum supported macOS version is 14.3. CMake defaults to this version,
+including Qt and <code>MLN_WITH_CORE_ONLY</code> builds. Downstream projects may set
+<code>CMAKE_OSX_DEPLOYMENT_TARGET</code> to a newer version; lower targets are rejected.</p>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
 <p>There are some <a href="https://developer.apple.com/documentation/appkit">AppKit</a> APIs for macOS the source tree. However those are not actively maintained. There is an <a href="https://github.com/maplibre/maplibre-native/discussions/3414">discussion</a> on whether we should remove this code.</p>
@@ -701,7 +913,7 @@ The heading in the changelog must match <code>## &lt;VERSION&gt;</code> exactly,
 <pre><code class="language-sh">git clone --recurse-submodules git@github.com:maplibre/maplibre-native.git
 </code></pre>
 <p>Make sure the following Homebrew packages are installed:</p>
-<pre><code class="language-sh">brew install bazelisk webp libuv webp icu4c jpeg-turbo glfw libuv
+<pre><code class="language-sh">brew install bazelisk webp libuv icu4c jpeg-turbo glfw
 brew link icu4c --force
 </code></pre>
 <p>You can get started building the project for macOS using either Bazel or CMake.</p>
@@ -721,8 +933,8 @@ xed platform/macos/MapLibre.xcodeproj
 <pre><code class="language-sh">cmake --preset macos-metal
 </code></pre>
 <p>Build and run the render tests:</p>
-<pre><code class="language-sh">cmake --build build-macos --target mbgl-render-test-runner
-build-macos/mbgl-render-test-runner --manifestPath=metrics/macos-xcode11-release-style.json
+<pre><code class="language-sh">cmake --build build-macos-metal --target mbgl-render-test-runner
+build-macos-metal/mbgl-render-test-runner --manifestPath=metrics/macos-xcode11-release-style.json
 </code></pre>
 <p>Build and run the C++ Tests:</p>
 <pre><code class="language-sh">cmake --build build-macos-metal --target mbgl-test-runner
@@ -759,13 +971,15 @@ apt install libcurl4-openssl-dev libglfw3-dev libuv1-dev libpng-dev libicu-dev l
 </code></pre>
 <p>Optional: <code>libsqlite3-dev</code> (when not found will use SQLite as vendored dependency).</p>
 <p>When using Wayland (now default for <code>linux-opengl</code> preset): <code>libegl1-mesa-dev</code>.</p>
+<h3 id="nix-1"><a class="header" href="#nix-1">Nix</a></h3>
+<p>With <a href="https://nixos.org">Nix</a> and flakes enabled, you can instead run <code>nix develop</code> in the root of the repository. This opens a shell with all of the tools and libraries above, ready for the CMake presets below.</p>
 <h2 id="build-with-cmake"><a class="header" href="#build-with-cmake">Build with CMake</a></h2>
 <pre><code class="language-bash">cmake --preset linux-opengl
 cmake --build build-linux-opengl --target mbgl-render
 </code></pre>
 <h2 id="running-mbgl-render"><a class="header" href="#running-mbgl-render">Running <code>mbgl-render</code></a></h2>
 <p>Running <code>mbgl-render --style https://raw.githubusercontent.com/maplibre/demotiles/gh-pages/style.json</code> should produce a map tile image with the default MapLibre styling from <a href="https://maplibre.org/">the MapLibre demo</a>.</p>
-<p><img src="platforms/linux/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="platforms/linux/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"><span class="img-wrapper"><img src="platforms/linux/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></span></label></p>
 <pre><code class="language-bash">./build-linux-opengl/bin/mbgl-render --style https://raw.githubusercontent.com/maplibre/demotiles/gh-pages/style.json --output out.png
 xdg-open out.png
 </code></pre>
@@ -790,7 +1004,7 @@ wget https://gist.githubusercontent.com/louwers/d7607270cbd6e3faa05222a09bcb8f7d
 <pre><code class="language-bash">./build-linux-opengl/bin/mbgl-render --style style.json --output out.png
 </code></pre>
 <p>This should produce an <code>out.png</code> image in your current directory with a barebones image of the world.</p>
-<p><img src="platforms/linux/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="platforms/linux/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"><span class="img-wrapper"><img src="platforms/linux/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></span></label></p>
 <h3 id="running-the-render-tests"><a class="header" href="#running-the-render-tests">Running the render tests</a></h3>
 <blockquote class="blockquote-tag blockquote-tag-tip">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
@@ -816,7 +1030,7 @@ wget https://gist.githubusercontent.com/louwers/d7607270cbd6e3faa05222a09bcb8f7d
 <p>The render test results are summarized in a HTML website located next to the manifest file. For example, running <code>metrics/linux-clang8-release-style.json</code> produces a summary at <code>metrics/linux-clang8-release-style.html</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="building-with-docker"><a class="header" href="#building-with-docker">Building with Docker</a></h1>
-<p>These steps will allow you to compile code as described <a href="platforms/linux/README.html">here</a> using a Docker container. All the steps should be executed from the root of the repository.</p>
+<p>These steps will allow you to compile code as described <a href="platforms/linux">here</a> using a Docker container. All the steps should be executed from the root of the repository.</p>
 <blockquote class="blockquote-tag blockquote-tag-important">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
 <p>Not all platform builds are currently supported. Docker builds are a work in progress.</p>
@@ -880,13 +1094,13 @@ cd maplibre-native
 <p>Just add the <code>-G "Microsoft Visual Studio 17 2022"</code> (or the corresponding Visual Studio version you have) option from the configure command:</p>
 <pre><code class="language-cmd">cmake --preset windows-&lt;preset&gt; -G "Microsoft Windows 2022"
 </code></pre>
-<p>Once configure is done, open the file <code>build-windows-&lt;preset&gt;\Mapbox GL Native.sln</code>. Build the target <code>ALL_BUILD</code> to build all targets, or pick a specific target. Don’t forget to pick a build configuration (<code>Release</code>, <code>RelWithDebInfo</code>, <code>MinSizeRel</code> or <code>Debug</code>), otherwise the project will be built with default configuration (<code>Debug</code>).</p>
+<p>Once configure is done, open the file <code>build-windows-&lt;preset&gt;\MapLibre Native.sln</code>. Build the target <code>ALL_BUILD</code> to build all targets, or pick a specific target. Don’t forget to pick a build configuration (<code>Release</code>, <code>RelWithDebInfo</code>, <code>MinSizeRel</code> or <code>Debug</code>), otherwise the project will be built with default configuration (<code>Debug</code>).</p>
 <h2 id="testing"><a class="header" href="#testing">Testing</a></h2>
 <p>If all went well and target <code>mbgl-render</code> or <code>ALL_BUILD</code> was chosen, there should now be a <code>build-windows-&lt;preset&gt;\bin\mbgl-render.exe</code> binary that you can run to generate map tile images. To test that it is working properly, run the following command.</p>
 <pre><code class="language-cmd">.\build-windows-&lt;preset&gt;\bin\mbgl-render.exe --style https://raw.githubusercontent.com/maplibre/demotiles/gh-pages/style.json --output out.png
 </code></pre>
 <p>This should produce an <code>out.png</code> map tile image with the default MapLibre styling from <a href="https://maplibre.org/maplibre-gl-js/docs/examples/display-a-map/">the MapLibre demo</a>.</p>
-<p><img src="platforms/windows/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="platforms/windows/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"><span class="img-wrapper"><img src="platforms/windows/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></span></label></p>
 <h3 id="using-your-own-styletiles-1"><a class="header" href="#using-your-own-styletiles-1">Using your own style/tiles</a></h3>
 <p>You can also use the <code>mbgl-render</code> command to render images from your own style or tile set. To do so, you will need a data source and a style JSON file.</p>
 <p>For the purposes of this exercise, you can use the <code>zurich_switzerland.mbtiles</code> from <a href="https://github.com/acalcutt/tileserver-gl/releases/download/test_data/zurich_switzerland.mbtiles">here</a>, and the following <code>style.json</code> file.</p>
@@ -972,7 +1186,7 @@ cd maplibre-native
 <pre><code class="language-cmd">.\build-windows-&lt;preset&gt;\bin\mbgl-render.exe --style path\to\style.json --output out.png
 </code></pre>
 <p>This should produce an <code>out.png</code> image in your current directory with a barebones image of the world.</p>
-<p><img src="platforms/windows/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="platforms/windows/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"><span class="img-wrapper"><img src="platforms/windows/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></span></label></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="building-with-msys2"><a class="header" href="#building-with-msys2">Building with MSYS2</a></h1>
 <h2 id="prerequisites-1"><a class="header" href="#prerequisites-1">Prerequisites</a></h2>
@@ -985,7 +1199,6 @@ cd maplibre-native
     ${MINGW_PACKAGE_PREFIX}-cmake \
     ${MINGW_PACKAGE_PREFIX}-angleproject \
     ${MINGW_PACKAGE_PREFIX}-curl-winssl \
-    ${MINGW_PACKAGE_PREFIX}-dlfcn \
     ${MINGW_PACKAGE_PREFIX}-glfw \
     ${MINGW_PACKAGE_PREFIX}-icu \
     ${MINGW_PACKAGE_PREFIX}-libjpeg-turbo \
@@ -1012,7 +1225,7 @@ cd maplibre-native
 <pre><code class="language-sh">./build-windows-&lt;preset&gt;/bin/mbgl-render.exe --style https://raw.githubusercontent.com/maplibre/demotiles/gh-pages/style.json --output out.png
 </code></pre>
 <p>This should produce an <code>out.png</code> map tile image with the default MapLibre styling from <a href="https://maplibre.org/maplibre-gl-js/docs/examples/display-a-map/">the MapLibre demo</a>.</p>
-<p><img src="platforms/windows/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="platforms/windows/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"><span class="img-wrapper"><img src="platforms/windows/images/sample-maplibre-style-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></span></label></p>
 <h3 id="using-your-own-styletiles-2"><a class="header" href="#using-your-own-styletiles-2">Using your own style/tiles</a></h3>
 <p>You can also use the <code>mbgl-render</code> command to render images from your own style or tile set. To do so, you will need a data source and a style JSON file.</p>
 <p>For the purposes of this exercise, you can use the <code>zurich_switzerland.mbtiles</code> from <a href="https://github.com/acalcutt/tileserver-gl/releases/download/test_data/zurich_switzerland.mbtiles">here</a>, and the following <code>style.json</code> file.</p>
@@ -1098,18 +1311,18 @@ cd maplibre-native
 <pre><code class="language-sh">./build-windows-&lt;preset&gt;/bin/mbgl-render.exe --style path/to/style.json --output out.png
 </code></pre>
 <p>This should produce an <code>out.png</code> image in your current directory with a barebones image of the world.</p>
-<p><img src="platforms/windows/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="platforms/windows/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"><span class="img-wrapper"><img src="platforms/windows/images/sample-barebones-mbgl-render-out.png" alt="Sample image of world from mbgl-render command"></span></label></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="release-policy"><a class="header" href="#release-policy">Release Policy</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>The following release policiy applies specifically to MapLibre <strong>Android</strong> and MapLibre <strong>iOS</strong>.</p>
+<p>The following release policy applies specifically to MapLibre <strong>Android</strong> and MapLibre <strong>iOS</strong>.</p>
 </blockquote>
 <ul>
 <li>We use <a href="https://semver.org/">semantic versioning</a>. Breaking changes will always result in a major release.</li>
 <li>Despite having extensive tests in place, as a FOSS project we have limited QA testing capabilities. When major changes took place we may opt to put out a pre-release to let the community help with testing.</li>
 <li>In principle the <code>main</code> branch should always be in a releasable state.</li>
-<li>The release process is automated and documented (see <a href="ios/release.html">Release MapLibre iOS</a> and <a href="android/release.html">Release MapLibre Android</a>). Anyone with write access should be able to push out a release.</li>
+<li>The release process is automated and documented (see <a href="#release-maplibre-ios">Release MapLibre iOS</a> and <a href="#release-maplibre-android">Release MapLibre Android</a>). Anyone with write access should be able to push out a release.</li>
 <li>There is no fixed release cadence, but you are welcome to request a release on any of the communication channels.</li>
 <li>We do not have long-term support (LTS) releases.</li>
 <li>If you need a feature or a bugfix ported to and old version of MapLibre, you need to do the backporting yourself (see steps below).</li>
@@ -1126,7 +1339,7 @@ cd maplibre-native
 <h1 id="render-tests-2"><a class="header" href="#render-tests-2">Render Tests</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>See also <a href="android/android-tests.html#render-tests">Android Tests</a> and <a href="ios/ios-tests.html#render-tests">iOS Tests</a> for some platform-specific information on the render tests.</p>
+<p>See also <a href="#render-tests">Android Tests</a> and <a href="#render-tests-1">iOS Tests</a> for some platform-specific information on the render tests.</p>
 </blockquote>
 <p>Render tests verify the correctness and consistency of MapLibre Native’s rendering. Note that ‘render test’ is a bit of a misnomer, because there are various types of tests that do not really test rendering behavior that we sometimes call render tests. Examples are <a href="#metricsintergration">expression tests and query tests</a>. In addition, these ‘render tests’ allow a wide variety of operations and probes (which write out metrics) for things like GPU memory allocations, memory usage, network requests, FPS, so these tests are really quite a bit more versatile than just verifying rendering behavior.</p>
 <h2 id="render-test-runner-cli-options"><a class="header" href="#render-test-runner-cli-options">Render Test Runner CLI Options</a></h2>
@@ -1159,7 +1372,7 @@ property: <code>background-color</code>, <code>line-width</code>, etc., with a s
 <h3 id="metrics"><a class="header" href="#metrics"><code>metrics</code></a></h3>
 <p>The JSON files in this directory are the manifests (to be passed to render test CLI tool). This directory also contains many directories that store metrics used by the tests. Other files/directories include:</p>
 <ul>
-<li><code>cache-style.db</code>, <code>cache-metrics.db</code>: pre-populated cache (SQLite database file) so the tests can run offline. You may need to update this database when you need a new resource available during test executation.</li>
+<li><code>cache-style.db</code>, <code>cache-metrics.db</code>: pre-populated cache (SQLite database file) so the tests can run offline. You may need to update this database when you need a new resource available during test execution.</li>
 <li><code>binary-size</code>: binary-size checks. Not used right now, see <a href="https://github.com/maplibre/maplibre-native/issues/3379">#3379</a>.</li>
 <li><code>expectations</code>: expectations for various platforms. E.g. <code>expectations/platform-android</code> is referenced by the <code>android-render-test-runner-metrics.json</code> manifest under its <code>expectation_paths</code> key.</li>
 <li><code>ignores</code>: contains JSON files with as key a test path and as value a reason why a test is ignored. For example:
@@ -1180,7 +1393,7 @@ Manifests can have a key <code>ignore_paths</code> with an array of ignore files
 </code></pre>
 </li>
 </ul>
-<h4 id="metricsintergration"><a class="header" href="#metricsintergration"><code>metrics/intergration</code></a></h4>
+<h4 id="metricsintegration"><a class="header" href="#metricsintegration"><code>metrics/integration</code></a></h4>
 <ul>
 <li><code>data</code>, <code>geojson</code>, <code>glyphs</code>, <code>image</code>, <code>sprites</code>, <code>styles</code>, <code>tiles</code>, <code>tilesets</code>, <code>video</code>: various data used by the render tests.</li>
 <li><code>expression-tests</code>: tests that verify the behavior of <a href="https://maplibre.org/maplibre-style-spec/expressions/">expressions</a> of the MapLibre Style Spec.</li>
@@ -1562,7 +1775,7 @@ measured in degree angles instead of meters. Because angular distance
 stays the same if we move the angle across the axis of earth.</p>
 <p>Figure 2 shows rendering map tile through the rendering spaces and
 transformations below:</p>
-<p><img src="design/media/rendering-spaces-and-transformations-for-map-tiles.png" alt="">
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="design/media/rendering-spaces-and-transformations-for-map-tiles.png" alt=""><span class="img-wrapper"><img src="design/media/rendering-spaces-and-transformations-for-map-tiles.png" alt=""></span></label>
 <em>Figure 2: Rendering Spaces and Transformations for Map Tiles</em></p>
 <h2 id="world-coordinates"><a class="header" href="#world-coordinates">World Coordinates</a></h2>
 <p>World Coordinates for maps start with <em>Geographic Coordinate Systems</em>.
@@ -1689,7 +1902,7 @@ requires map center, bearing, and pitch.</p>
 move the 3D plane with tiles, rather moves the camera atop the defined
 position named center. In the rendering world, this is not the center of
 the 3D plane we render tiles on, rather the position of the camera.</em></p>
-<p><img src="design/media/perspective-frustum.png" alt="">
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="design/media/perspective-frustum.png" alt=""><span class="img-wrapper"><img src="design/media/perspective-frustum.png" alt=""></span></label>
 <em>Figure 3: Perspective Frustum (Sourced from learnopengl.com)</em></p>
 <p>The benefit of tile coordinates continues here. The camera representation
 we use here, to be specific the view matrix, can directly take the tile
@@ -2042,7 +2255,7 @@ for future improvement. This document intends to address the first.</p>
 <h2 id="recommendations"><a class="header" href="#recommendations">Recommendations</a></h2>
 <p>This document proposes the following component architecture for MapLibre
 Native to address the architectural shortcomings.</p>
-<p><img src="design/media/proposed-architecture-of-maplibre-gl.png" alt="">
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="design/media/proposed-architecture-of-maplibre-gl.png" alt=""><span class="img-wrapper"><img src="design/media/proposed-architecture-of-maplibre-gl.png" alt=""></span></label>
 <em>Figure 4: Proposed Architecture of MapLibre Native</em></p>
 <p>Proposed architecture of MapLibre Native in Figure 4 addresses the
 aforementioned problems by:</p>
@@ -2127,7 +2340,7 @@ languages. <a href="#fr-19-1">↩</a></p>
 </ol>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="android-map-rendering-data-flow"><a class="header" href="#android-map-rendering-data-flow">Android Map Rendering Data Flow</a></h1>
-<p><img src="design/media/android-data-flow.jpg" alt="">
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="design/media/android-data-flow.jpg" alt=""><span class="img-wrapper"><img src="design/media/android-data-flow.jpg" alt=""></span></label>
 <em>Figure 5: Simplified data flow diagram of initializing a map in Android</em></p>
 <p>Figure 5 shows a simplified data flow diagram of initializing a map. The
 device section of this data flow diagram is based on Android platform.</p>
@@ -2149,7 +2362,7 @@ contract established from the Java runtime. The render thread this
 document talked about before is seen in the form of <em>MapRenderer</em>. This
 is an Actor that passes the rendering events from the device runtime to
 <em>MapLibre Native</em> renderer.</p>
-<p><img src="design/media/workflow-of-rendering-tiles.jpg" alt="">
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="design/media/workflow-of-rendering-tiles.jpg" alt=""><span class="img-wrapper"><img src="design/media/workflow-of-rendering-tiles.jpg" alt=""></span></label>
 <em>Figure 6: Workflow of rendering tiles</em></p>
 <p>Before the frame-by-frame map rendering
 starts with <em>MapLibre Native</em> renderer, the generic map component
@@ -2216,7 +2429,7 @@ function uses a glyph manager for fetching glyphs and font stacks that
 contains said glyphs. Sources and Layers are translated to
 <em>RenderSource</em> and <em>RenderLayer</em> objects.</p>
 <p><em>For the sake of restating, a layer is composed of a set of sources.</em></p>
-<p><img src="design/media/android-rendering-map-tiles.jpg" alt="">
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="design/media/android-rendering-map-tiles.jpg" alt=""><span class="img-wrapper"><img src="design/media/android-rendering-map-tiles.jpg" alt=""></span></label>
 <em>Figure 7: Simplified data flow diagram of rendering map tiles</em></p>
 <p>A <em>RenderSource</em> is produced from a single
 source that has an internal <em>update</em> method. This method produces the
@@ -2237,7 +2450,7 @@ see more about that in Coordinate System section. <a href="#fr-20-1">↩</a></p>
 </ol>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="geometry-tile-worker"><a class="header" href="#geometry-tile-worker">Geometry Tile Worker</a></h1>
-<p><img src="design/media/geometry-tile-worker-state-machine.jpg" alt="">
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="design/media/geometry-tile-worker-state-machine.jpg" alt=""><span class="img-wrapper"><img src="design/media/geometry-tile-worker-state-machine.jpg" alt=""></span></label>
 <em>Figure 8: Simplified Geometry Tile Worker State Machine</em></p>
 <p>Going back to Geometry Tile Worker, it is
 a state machine. The main principle is that Geometry Tile Worker should
@@ -2357,7 +2570,7 @@ The server can be downloaded from <a href="https://github.com/wolfpld/tracy/rele
 <p>Instrumentation is enabled by turning <code>ON</code> the CMake option <code>MLN_USE_TRACY</code>.
 Tracy computational overhead is very low but by default it keeps all instrumentation events that are not consumed by the server in system memory. This can have a negative effect on platforms with low memory. To prevent high memory usage, <code>TRACY_ON_DEMAND</code> macro should defined. This way instrumentation data is only stored when the server is connected to the application.</p>
 <h4 id="instrumentation-in-maplibre"><a class="header" href="#instrumentation-in-maplibre">Instrumentation in MapLibre</a></h4>
-<p>The file <code>include/mbgl/util/instrumentation.hpp</code> defines the following instrumentation macros:</p>
+<p>The file <code>include/mln/util/instrumentation.hpp</code> defines the following instrumentation macros:</p>
 <h5 id="mln_trace_zonelabel"><a class="header" href="#mln_trace_zonelabel"><code>MLN_TRACE_ZONE(label)</code></a></h5>
 <p>The macro records the timestamps at the start and end of the code scope. The parameter label is a user defined name for the zone. Example:</p>
 <pre><code class="language-cpp">// code is not instrumented
@@ -2435,13 +2648,13 @@ bazel run //platform/glfw:glfw_app -- --style https://raw.githubusercontent.com/
 <pre><code class="language-shell">rustup target add --toolchain stable-x86_64-unknown-linux-gnu aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
 </code></pre>
 <p>See <a href="https://doc.rust-lang.org/nightly/rustc/platform-support.html">Platform Support</a> in the Rust documentation for more details. You will get a descriptive error message when the correct toolchain is not available, so we don’t list all possible combinations here.</p>
-<p>You also need to have cxxbridge installed:</p>
-<pre><code class="language-shell">cargo install cxxbridge-cmd@1.0.157 --locked
+<p>Rust 1.88 or newer is required. You also need to have the matching cxxbridge version installed:</p>
+<pre><code class="language-shell">cargo install cxxbridge-cmd@1.0.202 --locked
 </code></pre>
 <p>Set <code>-DMLN_USE_RUST=ON</code> when generating a configuration with CMake.</p>
 <h3 id="bazel-2"><a class="header" href="#bazel-2">Bazel</a></h3>
 <p>Pass the <code>--//:use_rust</code> flag to Bazel commands.</p>
-<p>Note that when <a href="ios/README.html">generating an Xcode project</a> you should not pass this option to Bazel directly, but as follows:</p>
+<p>Note that when <a href="platforms/ios">generating an Xcode project</a> you should not pass this option to Bazel directly, but as follows:</p>
 <pre><code class="language-shell">bazel run //platform/ios:xcodeproj --@rules_xcodeproj//xcodeproj:extra_common_flags="--//:renderer=metal --//:use_rust"
 </code></pre>
 <h2 id="just"><a class="header" href="#just">Just</a></h2>
@@ -2457,20 +2670,20 @@ bazel run //platform/glfw:glfw_app -- --style https://raw.githubusercontent.com/
 <ol>
 <li>Add a new source file to <code>rustutils/src/example.rs</code>.</li>
 <li>Implement it, see the <a href="https://cxx.rs/index.html">CXX documentation</a> or see <code>rustutils/src/color.rs</code> for an example.</li>
-<li>Create a C++ source file that will use the generated C++ header. See <code>src/mbgl/util/color.rs.cpp</code> for an example. Import the generated header with
+<li>Create a C++ source file that will use the generated C++ header. See <code>src/mln/util/color.rs.cpp</code> for an example. Import the generated header with
 <pre><code class="language-cpp">#include &lt;rustutils/example.hpp&gt;
 </code></pre>
 </li>
 <li>Conditionally include either the <code>*.rs.cpp</code> file or the <code>*.cpp</code> file it replaces in CMake and Bazel. Here is what it looks like for CMake:
-<pre><code class="language-cmake">${PROJECT_SOURCE_DIR}/src/mbgl/util/color$&lt;IF:$&lt;BOOL:${MLN_USE_RUST}&gt;,.rs.cpp,.cpp&gt;
+<pre><code class="language-cmake">${PROJECT_SOURCE_DIR}/src/mln/util/color$&lt;IF:$&lt;BOOL:${MLN_USE_RUST}&gt;,.rs.cpp,.cpp&gt;
 </code></pre>
 And here for Bazel:
 <pre><code class="language-bazel">select({
   "//:rust": [
-      "src/mbgl/util/color.rs.cpp",
+      "src/mln/util/color.rs.cpp",
   ],
   "//conditions:default": [
-      "src/mbgl/util/color.cpp",
+      "src/mln/util/color.cpp",
   ],
 })
 </code></pre>
@@ -2509,11 +2722,11 @@ And here for Bazel:
 
         <script src="elasticlunr-ef4e11c1.min.js"></script>
         <script src="mark-09e88c2c.min.js"></script>
-        <script src="searcher-c2a407aa.js"></script>
+        <script src="searcher-09f2665d.js"></script>
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-a0b12cfe.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
